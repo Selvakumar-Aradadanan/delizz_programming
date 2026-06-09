@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
-import dynamic from "next/dynamic";
+
 import { RESTAURANT, SEO } from "@/lib/constants";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -9,14 +9,8 @@ import { CartProvider } from "@/context/cart";
 import "./globals.css";
 
 // Dynamically imported — not needed on initial paint, loaded after hydration
-const CartDrawer = dynamic(
-  () => import("@/components/CartDrawer").then((m) => m.CartDrawer),
-  { ssr: false }
-);
-const MobileActionBar = dynamic(
-  () => import("@/components/MobileActionBar").then((m) => m.MobileActionBar),
-  { ssr: false }
-);
+
+import { ClientOnlyComponents } from "@/components/ClientOnlyComponents";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -77,10 +71,9 @@ export default function RootLayout({
         <CartProvider>
           <SchemaMarkup />
           <Header />
-          <CartDrawer />
+          <ClientOnlyComponents />
           <main className="flex-1">{children}</main>
           <Footer />
-          <MobileActionBar />
         </CartProvider>
       </body>
     </html>
