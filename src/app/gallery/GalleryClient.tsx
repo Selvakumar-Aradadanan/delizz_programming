@@ -29,15 +29,21 @@ const GALLERY_IMAGES: GalleryImage[] = [
 
 const CATEGORIES: GalleryCategory[] = ["All", "Food", "Interior", "Bar & Grill", "Events"];
 
-export function GalleryClient() {
+interface GalleryClientProps {
+  initialImages?: GalleryImage[] | null;
+}
+
+export function GalleryClient({ initialImages }: GalleryClientProps = {}) {
   const containerRef = useScrollReveal();
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>("All");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  const displayImages = initialImages || GALLERY_IMAGES;
+
   const filteredImages =
     activeCategory === "All"
-      ? GALLERY_IMAGES
-      : GALLERY_IMAGES.filter((img) => img.category === activeCategory);
+      ? displayImages
+      : displayImages.filter((img) => img.category === activeCategory);
 
   const openLightbox = (index: number) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);

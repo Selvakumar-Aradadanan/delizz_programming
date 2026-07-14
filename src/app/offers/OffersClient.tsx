@@ -94,7 +94,13 @@ const OFFERS: Offer[] = [
   },
 ];
 
-export function OffersClient() {
+interface OffersClientProps {
+  initialOffers?: Offer[] | null;
+}
+
+export function OffersClient({ initialOffers }: OffersClientProps = {}) {
+  const displayOffers = initialOffers || OFFERS;
+
   return (
     <ScrollRevealWrapper>
       {/* Hero Banner */}
@@ -124,7 +130,7 @@ export function OffersClient() {
       <section className="py-14 lg:py-20 bg-cream">
         <div className="max-w-7xl mx-auto px-5 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {OFFERS.map((offer, i) => (
+            {displayOffers.map((offer, i) => (
               <div
                 key={i}
                 className="reveal group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-500"

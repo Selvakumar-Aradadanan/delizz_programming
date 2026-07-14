@@ -6,16 +6,27 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { MENU_ITEMS, MENU_CATEGORIES, type MenuItem } from "@/data/menu";
 import { useCart } from "@/context/cart";
 
-export function MenuClient() {
-  const containerRef = useScrollReveal();
+interface MenuClientProps {
+  initialItems?: MenuItem[] | null;
+  initialCategories?: string[] | null;
+}
+
+export function MenuClient({ initialItems, initialCategories }: MenuClientProps = {}) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
 
+  // Re-run the observer whenever the filter changes so newly rendered cards
+  // are picked up by the IntersectionObserver.
+  const containerRef = useScrollReveal(`${activeCategory}::${searchQuery}`);
+
   const { items: cartItems, cartCount, cartTotal, addItem, updateQty, openCart } = useCart();
+
+  const displayItems = initialItems || MENU_ITEMS;
+  const displayCategories = initialCategories || MENU_CATEGORIES;
 
   // Filtered items
   const filteredItems = useMemo(() => {
-    let items = MENU_ITEMS;
+    let items = displayItems;
 
     if (activeCategory !== "All") {
       items = items.filter((item) => item.category === activeCategory);
@@ -32,7 +43,7 @@ export function MenuClient() {
     }
 
     return items;
-  }, [activeCategory, searchQuery]);
+  }, [displayItems, activeCategory, searchQuery]);
 
   // Badge styling
   const badgeStyles: Record<string, string> = {
@@ -122,7 +133,7 @@ export function MenuClient() {
             >
               All
             </button>
-            {MENU_CATEGORIES.map((cat) => (
+            {displayCategories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
